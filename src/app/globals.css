@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e8def4;
+  --foreground: #1e1e2a;
+  --nav: #6b21a8;
+  --card: #ffffff;
+  --line: #ddd3eb;
 }
 
 @theme inline {
@@ -12,15 +15,113 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.top-nav {
+  background: var(--nav);
+  border-bottom: 1px solid #5c1b8f;
+}
+
+.nav-links {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 2.2rem;
+}
+
+.nav-links a {
+  color: #f7edff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+.page-shell {
+  min-height: calc(100vh - 50px);
+  padding: 1rem;
+}
+
+.portfolio-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.portfolio-title {
+  font-size: 1.2rem;
+  margin: 0 0 0.6rem;
+}
+
+.portfolio-card {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(48, 23, 78, 0.08);
+  padding: 0.85rem;
+}
+
+.portfolio-heading {
+  margin: 0 0 0.85rem;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #6a4a88;
+}
+
+.section-block {
+  margin-bottom: 0.8rem;
+  border: 1px solid #efe8f8;
+  border-radius: 6px;
+  padding: 0.55rem;
+}
+
+.section-block.active {
+  border-color: #b287e3;
+  background: #fbf8ff;
+}
+
+.section-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.section-text {
+  margin: 0 0 0.35rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.74rem;
+}
+
+.plain-list li {
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 0.9rem;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+  }
 }
